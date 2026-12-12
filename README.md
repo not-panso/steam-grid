@@ -8,7 +8,7 @@ This is a repository for the apps that download and install my own personally ma
 # How to use Linux build
 To use the Linux build you will need make it executable using this command on the terminal in the same dirctory as the file
 ```bash
-chmod +x Install.Grid
+chmod +x ./Install.Grid
 ```
 Although using the Linux native build _**is not necessary**_ because both versions are the same but for different systems. You can just run the Windows build through Wine and it will work fine.
 

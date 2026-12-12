@@ -1,5 +1,5 @@
 import os, sys, urllib.request, zipfile, shutil
-from PyQt6.QtWidgets import QApplication, QMainWindow, QStackedWidget, QWidget, QLabel, QPushButton, QVBoxLayout, QHBoxLayout
+from PyQt6.QtWidgets import QApplication, QMainWindow, QStackedWidget, QWidget, QLabel, QPushButton, QVBoxLayout, QHBoxLayout, QLineEdit, QTextEdit
 
 directdl = 'https://grid.panso.win/main.zip'
 
@@ -12,15 +12,19 @@ class MainWindow(QMainWindow):
 
         self.welcome_widget = self.weclome_page()
         self.os_page = self.choose_os()
-        self.install_win = self.install_win()
+        self.win_page = self.install_win()
+        # self.linux_page = self.install_linux()
+
         self.stack.addWidget(self.welcome_widget)
         self.stack.addWidget(self.os_page)
+        self.stack.addWidget(self.win_page)
+        # self.stack.addWidget(self.linux_page)
 
     def weclome_page(self):
         page = QWidget()
         layout = QVBoxLayout()
-        welcome_txt = QLabel(
-            'This application will install a Steam grid for your games for the account you select.')
+        welcome_txt = QLabel('This application will install a Steam grid for your games for the account you select.')
+        welcome_txt.setWordWrap(True)
 
         continue_button = QPushButton('Continue')
         cancel_button = QPushButton('Cancel')
@@ -43,8 +47,8 @@ class MainWindow(QMainWindow):
         win_button = QPushButton('Windows')
         linux_button = QPushButton('Linux')
 
-        win_button.clicked.connect(lambda:self.stack.setCurrentWidget(self.install_win))
-        linux_button_button.clicked.connect(lambda:self.stack.setCurrentWidget(self.install_linux))
+        win_button.clicked.connect(lambda:self.stack.setCurrentWidget(self.win_page))
+        # linux_button_button.clicked.connect(lambda:self.stack.setCurrentWidget(self.linux_page))
 
         vlayout.addWidget(choose_txt)
         hlayout.addWidget(win_button)
@@ -53,6 +57,28 @@ class MainWindow(QMainWindow):
         page.setLayout(vlayout)
 
         return page
+    
+    def install_win(self):
+        page = QWidget()
+        layout = QVBoxLayout()
+
+        instructions = QLabel('Now you have to select the Steam/userdata/(random numbers) folder directory on your pc\n'
+                        r'(Default Steam userdata folder directory on your system is: C:\Program Files(x86)\Steam\Userdata)')
+        instructions.setWordWrap(True)
+        path_input = QLineEdit(r'C:\Program FIles (86)\Steam\userdata')
+        start_button = QPushButton('Start')
+
+        log_box = QTextEdit()
+        log_box.setReadOnly(True)
+        log_box.setPlaceholderText("Progress will be shown here...")
+
+        layout.addWidget(instructions)
+        layout.addWidget(path_input)
+        layout.addWidget(start_button)
+        layout.addWidget(log_box)
+
+        return page
+
 
 app = QApplication([])
 

@@ -183,7 +183,7 @@ class MainWindow(QMainWindow):
             '(Default Steam userdata folder directory on your system is already in the text box)'
             )
         instructions.setWordWrap(True)
-        path_input = QLineEdit(f'/home/{user}/.config/steam/userdata')
+        path_input = QLineEdit(f'/home/{user}/.local/share/Steam/userdata')
         start_button = QPushButton('Start')
 
         log_box = QTextEdit()

@@ -2,7 +2,7 @@
 This is a repository for the apps that download and install my own personally maintaned Steam grid for my Steam library.
 
 # How it works
-1. It downloads the grid in a .zip archive from my own server
+1. It downloads the grid in a `.zip` archive from my own server
 2. Extracts the archive in the correct directory
 
 # How to use Linux build

@@ -1,9 +1,10 @@
-import os, sys, urllib.request, zipfile, shutil
+import os, sys, urllib.request, zipfile, shutil, platform
 from PyQt6.QtCore import Qt, QObject, QThread, pyqtSignal
 from PyQt6.QtWidgets import QApplication, QMainWindow, QStackedWidget, QWidget, QLabel, QPushButton, QVBoxLayout, QHBoxLayout, QLineEdit, QTextEdit, QFileDialog
 
 directdl = 'https://file.panso.win/main.zip'
 output = 'main.zip'
+system = platform.system()
 
 
 class Worker(QObject):
@@ -70,12 +71,10 @@ class MainWindow(QMainWindow):
         self.setCentralWidget(self.stack)
 
         self.welcome_widget = self.weclome_page()
-        self.os_page = self.choose_os()
         self.win_page = self.install_win()
         self.linux_page = self.install_linux()
 
         self.stack.addWidget(self.welcome_widget)
-        self.stack.addWidget(self.os_page)
         self.stack.addWidget(self.win_page)
         self.stack.addWidget(self.linux_page)
 
@@ -89,34 +88,19 @@ class MainWindow(QMainWindow):
         continue_button = QPushButton('Continue')
         cancel_button = QPushButton('Cancel')
         cancel_button.clicked.connect(self.close)
-        continue_button.clicked.connect(lambda: self.stack.setCurrentWidget(self.os_page))
 
+        def choose_os():
+            if system == 'Windows':
+                self.stack.setCurrentWidget(self.win_page)
+            elif system == 'Linux':
+                self.stack.setCurrentWidget(self.linux_page)
+        
+        continue_button.clicked.connect(choose_os)
+        
         layout.addWidget(welcome_txt)
         layout.addWidget(continue_button)
         layout.addWidget(cancel_button)
         page.setLayout(layout)
-
-        return page
-
-    def choose_os(self):
-        page = QWidget()
-        vlayout = QVBoxLayout()
-        hlayout = QHBoxLayout()
-
-        choose_txt = QLabel('Choose which OS you are using:')
-        choose_txt.setWordWrap(True)
-        choose_txt.setAlignment(Qt.AlignmentFlag.AlignCenter)
-        win_button = QPushButton('Windows')
-        linux_button = QPushButton('Linux')
-
-        win_button.clicked.connect(lambda: self.stack.setCurrentWidget(self.win_page))
-        linux_button.clicked.connect(lambda: self.stack.setCurrentWidget(self.linux_page))
-
-        vlayout.addWidget(choose_txt)
-        hlayout.addWidget(win_button)
-        hlayout.addWidget(linux_button)
-        vlayout.addLayout(hlayout)
-        page.setLayout(vlayout)
 
         return page
 

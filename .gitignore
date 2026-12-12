@@ -2,3 +2,4 @@ testing/
 # 'testing/' is a directory made for testing the app that it works correctly and as it should when downloading the archive and when extracting it
 
 .venv/
+compiling/

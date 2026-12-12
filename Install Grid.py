@@ -76,7 +76,8 @@ class MainWindow(QMainWindow):
         layout.addWidget(path_input)
         layout.addWidget(start_button)
         layout.addWidget(log_box)
-
+        page.setLayout(layout)
+        
         return page
 
 

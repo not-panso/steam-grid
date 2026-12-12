@@ -1,6 +1,6 @@
 import os, sys, urllib.request, zipfile, shutil
 from PyQt6.QtCore import QObject, QThread, pyqtSignal
-from PyQt6.QtWidgets import QApplication, QMainWindow, QStackedWidget, QWidget, QLabel, QPushButton, QVBoxLayout, QHBoxLayout, QLineEdit, QTextEdit
+from PyQt6.QtWidgets import QApplication, QMainWindow, QStackedWidget, QWidget, QLabel, QPushButton, QVBoxLayout, QHBoxLayout, QLineEdit, QTextEdit, QFileDialog
 
 directdl = 'https://file.panso.win/main.zip'
 output = 'main.zip'
@@ -119,26 +119,38 @@ class MainWindow(QMainWindow):
 
     def install_win(self):
         page = QWidget()
-        layout = QVBoxLayout()
+        vlayout = QVBoxLayout()
+        hlayout = QHBoxLayout()
 
         instructions = QLabel(
-            'Now you have to select the Steam/userdata/(random numbers) '
-            'folder directory on your pc\n'
+            'Now you have to select the Steam/userdata/(random numbers) folder directory on your pc\n'
             '(Default Steam userdata folder directory on your system is already in the text box)'
             )
         instructions.setWordWrap(True)
         path_input = QLineEdit(r'C:\Program Files (x86)\Steam\userdata')
+        browse_button = QPushButton('Browse')
         start_button = QPushButton('Start')
+
 
         log_box = QTextEdit()
         log_box.setReadOnly(True)
         log_box.setPlaceholderText('Progress will be shown here...')
 
-        layout.addWidget(instructions)
-        layout.addWidget(path_input)
-        layout.addWidget(start_button)
-        layout.addWidget(log_box)
-        page.setLayout(layout)
+        vlayout.addWidget(instructions)
+        hlayout.addWidget(path_input)
+        hlayout.addWidget(browse_button)
+        vlayout.addLayout(hlayout)
+        vlayout.addWidget(start_button)
+        vlayout.addWidget(log_box)
+        page.setLayout(vlayout)
+
+        def open_folder_dialog():
+            start_dir = path_input.text().strip() or r'C:\Program Files (x86)\Steam\userdata'
+            folder = QFileDialog.getExistingDirectory(page, 'Select Steam userdata Folder', start_dir)
+            if folder:
+                path_input.setText(folder)
+
+        browse_button.clicked.connect(open_folder_dialog)
 
         def on_start_click():
             start_button.hide()

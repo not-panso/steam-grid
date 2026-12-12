@@ -1,5 +1,5 @@
 import os, sys, urllib.request, zipfile, shutil
-from PyQt6.QtWidgets import (QApplication, QMainWindow, QStackedWidget, QWidget, QLabel, QPushButton, QVBoxLayout, QHBoxLayout)
+from PyQt6.QtWidgets import QApplication, QMainWindow, QStackedWidget, QWidget, QLabel, QPushButton, QVBoxLayout, QHBoxLayout
 
 directdl = 'https://grid.panso.win/main.zip'
 

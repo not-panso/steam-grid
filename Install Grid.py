@@ -164,10 +164,8 @@ class MainWindow(QMainWindow):
             self.thread = QThread()
             self.worker = Worker(inputed_path)
             self.worker.moveToThread(self.thread)
-
             self.thread.started.connect(self.worker.run)
             self.worker.progress.connect(log_box.append)
-
             self.worker.finished.connect(self.thread.quit)
             self.worker.finished.connect(self.worker.deleteLater)
             self.thread.finished.connect(self.thread.deleteLater)
@@ -182,7 +180,6 @@ class MainWindow(QMainWindow):
                 start_button.show()
 
             self.worker.finished.connect(switch_to_close)
-
             self.thread.start()
         start_button.clicked.connect(on_start_click)
 
@@ -204,7 +201,6 @@ class MainWindow(QMainWindow):
         browse_button = QPushButton('Browse')
         start_button = QPushButton('Start')
 
-
         log_box = QTextEdit()
         log_box.setReadOnly(True)
         log_box.setPlaceholderText('Progress will be shown here...')
@@ -225,7 +221,6 @@ class MainWindow(QMainWindow):
 
         browse_button.clicked.connect(open_folder_dialog)
 
-
         def on_start_click():
             start_button.hide()
             inputed_path = path_input.text()
@@ -234,10 +229,8 @@ class MainWindow(QMainWindow):
             self.thread = QThread()
             self.worker = Worker(inputed_path)
             self.worker.moveToThread(self.thread)
-
             self.thread.started.connect(self.worker.run)
             self.worker.progress.connect(log_box.append)
-
             self.worker.finished.connect(self.thread.quit)
             self.worker.finished.connect(self.worker.deleteLater)
             self.thread.finished.connect(self.thread.deleteLater)
@@ -252,7 +245,6 @@ class MainWindow(QMainWindow):
                 start_button.show()
 
             self.worker.finished.connect(switch_to_close)
-
             self.thread.start()
         start_button.clicked.connect(on_start_click)
 

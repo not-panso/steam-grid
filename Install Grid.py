@@ -63,7 +63,7 @@ class MainWindow(QMainWindow):
         layout = QVBoxLayout()
 
         instructions = QLabel('Now you have to select the Steam/userdata/(random numbers) folder directory on your pc\n'
-                        r'(Default Steam userdata folder directory on your system is: C:\Program Files(x86)\Steam\Userdata)')
+                        r'(Default Steam userdata folder directory on your system is already in the text box)')
         instructions.setWordWrap(True)
         path_input = QLineEdit(r'C:\Program FIles (86)\Steam\userdata')
         start_button = QPushButton('Start')
@@ -77,7 +77,7 @@ class MainWindow(QMainWindow):
         layout.addWidget(start_button)
         layout.addWidget(log_box)
         page.setLayout(layout)
-        
+
         return page
 
 

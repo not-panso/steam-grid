@@ -259,8 +259,8 @@ class MainWindow(QMainWindow):
         return page
 
 app = QApplication([])
-
 window = MainWindow()
+window.resize(500, 400)
 window.show()
 
 app.exec()

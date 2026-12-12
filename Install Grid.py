@@ -1,5 +1,5 @@
 import os, sys, urllib.request, zipfile, shutil
-from PyQt6.QtCore import QObject, QThread, pyqtSignal
+from PyQt6.QtCore import Qt, QObject, QThread, pyqtSignal
 from PyQt6.QtWidgets import QApplication, QMainWindow, QStackedWidget, QWidget, QLabel, QPushButton, QVBoxLayout, QHBoxLayout, QLineEdit, QTextEdit, QFileDialog
 
 directdl = 'https://file.panso.win/main.zip'
@@ -84,6 +84,7 @@ class MainWindow(QMainWindow):
         layout = QVBoxLayout()
         welcome_txt = QLabel('This application will install a Steam grid for your games for the account you select.')
         welcome_txt.setWordWrap(True)
+        welcome_txt.setAlignment(Qt.AlignmentFlag.AlignCenter)
 
         continue_button = QPushButton('Continue')
         cancel_button = QPushButton('Cancel')
@@ -103,6 +104,8 @@ class MainWindow(QMainWindow):
         hlayout = QHBoxLayout()
 
         choose_txt = QLabel('Choose which OS you are using:')
+        choose_txt.setWordWrap(True)
+        choose_txt.setAlignment(Qt.AlignmentFlag.AlignCenter)
         win_button = QPushButton('Windows')
         linux_button = QPushButton('Linux')
 
@@ -127,6 +130,7 @@ class MainWindow(QMainWindow):
             '(Default Steam userdata folder directory on your system is already in the text box)'
             )
         instructions.setWordWrap(True)
+        instructions.setAlignment(Qt.AlignmentFlag.AlignCenter)
         path_input = QLineEdit(r'C:\Program Files (x86)\Steam\userdata')
         browse_button = QPushButton('Browse')
         start_button = QPushButton('Start')
@@ -195,6 +199,7 @@ class MainWindow(QMainWindow):
             '(Default Steam userdata folder directory on your system is already in the text box)'
             )
         instructions.setWordWrap(True)
+        instructions.setAlignment(Qt.AlignmentFlag.AlignCenter)
         path_input = QLineEdit(f'/home/{user}/.local/share/Steam/userdata')
         browse_button = QPushButton('Browse')
         start_button = QPushButton('Start')

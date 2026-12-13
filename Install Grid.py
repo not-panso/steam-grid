@@ -110,7 +110,7 @@ class MainWindow(QMainWindow):
         hlayout = QHBoxLayout()
 
         instructions = QLabel(
-            r'Now you have to select the Steam\userdata\(random numbers) folder directory on your pc\n'
+            'Now you have to select the Steam/userdata/(random numbers) folder directory on your pc\n'
             '(Default Steam userdata folder directory on your system is already in the text box)'
             )
         instructions.setWordWrap(True)

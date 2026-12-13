@@ -115,7 +115,7 @@ class MainWindow(QMainWindow):
             )
         instructions.setWordWrap(True)
         instructions.setAlignment(Qt.AlignmentFlag.AlignCenter)
-        path_input = QLineEdit(r'C:\Program Files (x86)\Steam\userdata')
+        path_input = QLineEdit(r'C:/Program Files (x86)/Steam/userdata')
         browse_button = QPushButton('Browse')
         start_button = QPushButton('Start')
 
@@ -133,7 +133,7 @@ class MainWindow(QMainWindow):
         page.setLayout(vlayout)
 
         def open_folder_dialog():
-            start_dir = path_input.text().strip() or r'C:\Program Files (x86)\Steam\userdata'
+            start_dir = path_input.text().strip() or r'C:/Program Files (x86)/Steam/userdata'
             folder = QFileDialog.getExistingDirectory(page, 'Select Steam userdata Folder', start_dir)
             if folder:
                 path_input.setText(folder)

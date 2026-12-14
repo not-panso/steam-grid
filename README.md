@@ -15,3 +15,5 @@ OS detection has beem added on [v2.2](https://github.com/not-panso/steam-grid/re
 
 # AI use
 I want to be transparent. AI was used in the development of the app. The only part that was **100%** AI written is the `Worker` class. The rest of the app is written by me.
+
+Although re-writing the worker manually is on my roadmap.

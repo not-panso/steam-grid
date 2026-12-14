@@ -14,6 +14,6 @@ chmod +x ./Install.Grid
 OS detection has beem added on [v2.2](https://github.com/not-panso/steam-grid/releases/tag/2.2) so using the Windows build is still a thing it will be a lot easier to install the grid using the Linux native build.
 
 # AI use
-I want to be transparent. AI was used in the development of the app. The only part that was **100%** AI written is the `Worker` class. The rest of the app is written by me.
+I want to be transparent. AI was used in the development of the app. The only part that was **100%** AI written is the `Worker` class and the comments in the `Install Grid.py`. The rest of the app is written by me.
 
-Although re-writing the worker manually is on my roadmap.
+Re-writing the worker manually is on my roadmap, although the comments in the code won't be re-written.
